@@ -1,0 +1,20 @@
+openapi: 3.0.0
+info:
+  title: exo1 api
+  description: discover open API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /ping:
+    get:
+      summary: returns a text
+      description: return a pong
+      responses:
+        '200':
+          description: it return a pong
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "pong"
