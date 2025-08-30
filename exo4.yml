@@ -1,13 +1,75 @@
 openapi: 3.0.0
 info:
-  title: exo4 API
+  title: API Product
   version: 1.0.0
 
 servers:
   - url: http://localhost:8080
 
 paths:
+  /products:
+    get:
+      summary: get products list
+      description: return products list filtered by limit or request
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/q'
+      responses:
+        '200':
+          description: products list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+              examples:
+                multipleProducts:
+                  summary: many products found
+                  value:
+                    - name: "milk"
+                      expiration_datetime: "2025-09-01T10:00:00Z"
+                      price: 2.50
+                    - name: "bread"
+                      expiration_datetime: "2025-08-30T08:00:00Z"
+                      price: 1.20
+                emptyList:
+                  summary: no product found
+                  value: []
+
 components:
+  parameters:
+    limit:
+      name: limit
+      in: query
+      description: max number to return
+      required: false
+      schema:
+        type: integer
+        example: 10
+
+    q:
+      name: q
+      in: query
+      description: product references
+      required: false
+      schema:
+        type: string
+        example: "pain"
+
   schemas:
     Product:
       type: object
+      properties:
+        name:
+          type: string
+          example: "apple"
+        expiration_datetime:
+          type: string
+          format: date-time
+          example: "2025-09-15T12:00:00Z"
+        price:
+          type: number
+          format: float
+          example: 3.99
+
